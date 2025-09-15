@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ translations.title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Language Switcher -->
+        <div class="language-switcher">
+            <a href="/?lang=en" class="lang-btn {% if lang == 'en' %}active{% endif %}">English</a>
+            <a href="/?lang=hi" class="lang-btn {% if lang == 'hi' %}active{% endif %}">हिंदी</a>
+        </div>
+
+        <!-- Header -->
+        <header>
+            <h1>🌾 {{ translations.title }}</h1>
+            <p class="subtitle">{{ translations.subtitle }}</p>
+        </header>
+
+        <!-- Input Form -->
+        <div class="form-container">
+            <form id="cropForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="ph">{{ translations.ph_label }}</label>
+                        <input type="number" id="ph" name="ph" min="4" max="9" step="0.1" value="6.5" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="temperature">{{ translations.temp_label }}</label>
+                        <input type="number" id="temperature" name="temperature" min="0" max="50" value="25" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rainfall">{{ translations.rainfall_label }}</label>
+                        <input type="number" id="rainfall" name="rainfall" min="0" max="3000" value="800" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="humidity">{{ translations.humidity_label }}</label>
+                        <input type="number" id="humidity" name="humidity" min="0" max="100" value="60" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nitrogen">{{ translations.nitrogen_label }}</label>
+                        <input type="number" id="nitrogen" name="nitrogen" min="0" max="500" value="50" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phosphorus">{{ translations.phosphorus_label }}</label>
+                        <input type="number" id="phosphorus" name="phosphorus" min="0" max="500" value="40" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="potassium">{{ translations.potassium_label }}</label>
+                        <input type="number" id="potassium" name="potassium" min="0" max="500" value="30" required>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" onclick="loadMockData()" class="btn-secondary">Load Sample Data</button>
+                    <button type="submit" class="btn-primary">{{ translations.submit }}</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <button onclick="fetchWeatherData()" class="action-btn">📍 Get Local Weather</button>
+            <button onclick="fetchSoilData()" class="action-btn">🔬 Get Soil Data</button>
+            <button onclick="fetchMarketPrices()" class="action-btn">💰 Market Prices</button>
+        </div>
+
+        <!-- Results Section -->
+        <div id="results" class="results-container" style="display: none;">
+            <h2>{{ translations.recommended_crops }}</h2>
+            <div id="recommendationCards" class="recommendation-cards"></div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div id="loader" class="loader" style="display: none;">
+            <div class="spinner"></div>
+            <p>Analyzing soil conditions...</p>
+        </div>
+
+        <!-- Info Cards -->
+        <div id="infoCards" class="info-cards"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
